@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امیرعلی فتاحی راد | رزومه طلایی</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        .gold {
+            color: #d4af37;
+        }
+
+        .gold-bg {
+            background: linear-gradient(135deg, #d4af37 0%, #b8942e 100%);
+            color: #0a0a0a;
+        }
+
+        /* نوار ناوبری */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #d4af37;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #d4af37;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: #d4af37;
+            cursor: pointer;
+        }
+
+        /* بخش‌ها */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 110px 24px 80px;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 65px;
+            height: 3px;
+            background: #d4af37;
+        }
+
+        /* کارت‌ها */
+        .about-card {
+            background: #111;
+            border-radius: 28px;
+            padding: 2.2rem;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+            transition: 0.2s;
+        }
+
+        .highlight {
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .info-item {
+            background: #1a1a1a;
+            padding: 0.8rem 1.4rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.95rem;
+            border-right: 3px solid #d4af37;
+        }
+
+        .info-item i {
+            color: #d4af37;
+            width: 1.4rem;
+        }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resume-card {
+            background: #111;
+            border-radius: 24px;
+            padding: 1.8rem;
+            border: 1px solid #2a2a2a;
+            transition: 0.2s;
+        }
+
+        .resume-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .resume-card i {
+            font-size: 2.2rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .resume-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background: transparent;
+            border: 1.5px solid #d4af37;
+            color: #d4af37;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-gold:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #222;
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #0a0a0a;
+                padding: 1rem 0;
+                gap: 1rem;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .info-item {
+                font-size: 0.85rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo"><span>امیرعلی</span> فتاحی</div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">خانه</a></li>
+            <li><a href="#about" class="nav-link">درباره من</a></li>
+            <li><a href="#resume" class="nav-link">رزومه</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- بخش اصلی / معرفی سریع -->
+<section id="home">
+    <div style="min-height: 70vh; display: flex; align-items: center;">
+        <div>
+            <h1 style="font-size: 3.2rem; font-weight: 700;">امیرعلی فتاحی راد</h1>
+            <p style="font-size: 1.3rem; color: #d4af37; margin: 0.5rem 0 1rem;">طلایه‌دار نسل جدید | دانش‌آموز سمپاد</p>
+            <p style="max-width: 550px; margin-bottom: 2rem;">برنامه‌نویس جوان، مشتاق یادگیری و ساختن آینده‌ای روشن با کد و خلاقیت.</p>
+            <a href="#about" class="btn-gold">آشنایی با من <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- بخش درباره من اختصاصی با اطلاعات تو -->
+<section id="about">
+    <h2 class="section-title">درباره من</h2>
+    <div class="about-card">
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">
+            <span class="highlight">سلام!</span> من 
+            <strong class="highlight">امیرعلی فتاحی راد</strong> هستم، 
+            متولد <strong class="highlight">۱۵ سال پیش</strong> در دیار نخل و آفتاب.
+        </p>
+        <p style="margin-bottom: 1.5rem;">
+            در <strong class="highlight">استان خوزستان، شهرستان دزفول</strong> زندگی می‌کنم — شهری با قدمت تاریخ و مردمی خون‌گرم. 
+            در حال حاضر <strong class="highlight">کلاس هشتم</strong> هستم و افتخار دارم در <strong class="highlight">مدارس سمپاد (استعدادهای درخشان)</strong> 
+            تحصیل می‌کنم. فضای پویا و رقابتی سمپاد به من انگیزه داده تا همواره فراتر از کتاب‌های درسی پیش بروم.
+        </p>
+        <p style="margin-bottom: 1.5rem;">
+            عاشق <strong class="highlight">برنامه‌نویسی، طراحی وب و حل چالش‌های فکری</strong> هستم. 
+            هر روز سعی می‌کنم یک مهارت جدید یاد بگیرم و ایده‌هایم را به کد تبدیل کنم. 
+            هدفم این است که روزی با تکنولوژی، مسیر زندگی افراد را آسان‌تر و زیباتر کنم.
+        </p>
+
+        <div class="info-grid">
+            <div class="info-item"><i class="fas fa-user-graduate"></i> امیرعلی فتاحی راد</div>
+            <div class="info-item"><i class="fas fa-calendar-alt"></i> ۱۵ سال | کلاس هشتم</div>
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i> دزفول، خوزستان</div>
+            <div class="info-item"><i class="fas fa-star"></i> سمپاد (استعدادهای درخشان)</div>
+            <div class="info-item"><i class="fas fa-code"></i> علاقه‌مند به برنامه‌نویسی و Web</div>
+        </div>
+        <div style="margin-top: 1rem;">
+            <i class="fas fa-quote-right" style="color: #d4af37; opacity: 0.7;"></i>
+            <span style="font-style: italic;">"از جنوب ایران، با اراده‌ای به بلندای نخلستان‌های دزفول"</span>
+        </div>
+    </div>
+</section>
+
+<!-- بخش رزومه (سوابق تحصیلی و مهارت‌ها) -->
+<section id="resume">
+    <h2 class="section-title">رزومه من</h2>
+    <div class="resume-grid">
+        <div class="resume-card">
+            <i class="fas fa-school"></i>
+            <h3>تحصیلات</h3>
+            <p><strong>🔸 مقطع:</strong> دوره اول متوسطه (کلاس هشتم)</p>
+            <p><strong>🔸 مدرسه:</strong> سمپاد (استعدادهای درخشان) - دزفول</p>
+            <p><strong>🔸 معدل تراز:</strong> افتخار حضور در مدرسه تیزهوشان و کسب رتبه‌های برتر</p>
+            <p><strong>🔸 دروس مورد علاقه:</strong> ریاضی، علوم کامپیوتر، زبان انگلیسی</p>
+        </div>
+        <div class="resume-card">
+            <i class="fas fa-laptop-code"></i>
+            <h3>مهارت‌ها و دستاوردها</h3>
+            <p>✔ طراحی صفحات وب با HTML & CSS</p>
+            <p>✔ آشنایی با مبانی برنامه‌نویسی (JavaScript)</p>
+            <p>✔ تفکر الگوریتمی و حل مسئله</p>
+            <p>✔ شرکت در مسابقات علمی داخل مدرسه</p>
+            <p>✔ ساخت پروژه‌های کوچک تحت وب (رزومه شخصی، صفحه معرفی)</p>
+        </div>
+        <div class="resume-card">
+            <i class="fas fa-rocket"></i>
+            <h3>اهداف آینده</h3>
+            <p>📌 توسعه نرم‌افزارهای کاربردی برای کمک به دانش‌آموزان</p>
+            <p>📌 یادگیری عمیق زبان پایتون و هوش مصنوعی</p>
+            <p>📌 حضور در المپیاد کامپیوتر</p>
+            <p>📌 ساخت استارتاپ دانش‌آموزی در حوزه فناوری</p>
+            <p>📌 ساختن آینده‌ای که مرزهای یادگیری را جابه‌جا کند</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>ساخته شده با <i class="fas fa-heart" style="color: #d4af37;"></i> توسط امیرعلی فتاحی راد | طلای ناب جنوب ایران</p>
+    <p style="margin-top: 5px;">دزفول، خوزستان | کلاس هشتم سمپاد</p>
+</footer>
+
+<script>
+    // منوی موبایل
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+    });
+
+    // فعال سازی لینک‌های اسکرول و هایلایت
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('href') === `#${current}`) {
+                item.classList.add('active');
+            }
+        });
+    });
+
+    // اسموث اسکرول برای لینک‌ها
+    document.querySelectorAll('.nav-link').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if(targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+                if(navLinks.classList.contains('show')) navLinks.classList.remove('show');
+            }
+        });
+    });
+</script>
+</body>
+</html>
